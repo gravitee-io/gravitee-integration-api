@@ -17,8 +17,23 @@
 package io.gravitee.integration.api.model;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Map;
 import lombok.Builder;
 
+/**
+ * @param identity what the provider created for this subscription, when it reports it
+ * @param brokerCheck per Message VPN result of the broker username check, when one was requested
+ */
 @Builder
-public record SubscriptionResult(String graviteeSubscriptionId, Map<String, String> metadata, String apiKey) implements Serializable {}
+public record SubscriptionResult(
+    String graviteeSubscriptionId,
+    Map<String, String> metadata,
+    String apiKey,
+    ProviderIdentity identity,
+    List<BrokerUsernameCheckResult> brokerCheck
+) implements Serializable {
+    public SubscriptionResult(String graviteeSubscriptionId, Map<String, String> metadata, String apiKey) {
+        this(graviteeSubscriptionId, metadata, apiKey, null, null);
+    }
+}

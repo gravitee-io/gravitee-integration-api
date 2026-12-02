@@ -18,6 +18,10 @@ package io.gravitee.integration.api.websocket.command;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.gravitee.exchange.api.websocket.command.DefaultExchangeSerDe;
 import io.gravitee.integration.api.command.IntegrationCommandType;
+import io.gravitee.integration.api.command.check.CheckBrokerUsernamesCommand;
+import io.gravitee.integration.api.command.check.CheckBrokerUsernamesReply;
+import io.gravitee.integration.api.command.cn.ChangeCnCommand;
+import io.gravitee.integration.api.command.cn.ChangeCnReply;
 import io.gravitee.integration.api.command.discover.DiscoverCommand;
 import io.gravitee.integration.api.command.discover.DiscoverReply;
 import io.gravitee.integration.api.command.hello.HelloCommand;
@@ -25,10 +29,14 @@ import io.gravitee.integration.api.command.ingest.IngestCommand;
 import io.gravitee.integration.api.command.ingest.IngestReply;
 import io.gravitee.integration.api.command.ingest.StartIngestCommand;
 import io.gravitee.integration.api.command.ingest.StartIngestReply;
+import io.gravitee.integration.api.command.status.StatusReportCommand;
+import io.gravitee.integration.api.command.status.StatusReportReply;
 import io.gravitee.integration.api.command.subscribe.SubscribeCommand;
 import io.gravitee.integration.api.command.subscribe.SubscribeReply;
 import io.gravitee.integration.api.command.unsubscribe.UnsubscribeCommand;
 import io.gravitee.integration.api.command.unsubscribe.UnsubscribeReply;
+import io.gravitee.integration.api.command.watch.WatchCommand;
+import io.gravitee.integration.api.command.watch.WatchReply;
 import java.util.Map;
 
 /**
@@ -46,14 +54,22 @@ public class IntegrationExchangeSerDe extends DefaultExchangeSerDe {
                 Map.entry(IntegrationCommandType.START_INGEST.name(), StartIngestCommand.class),
                 Map.entry(IntegrationCommandType.INGEST.name(), IngestCommand.class),
                 Map.entry(IntegrationCommandType.SUBSCRIBE.name(), SubscribeCommand.class),
-                Map.entry(IntegrationCommandType.UNSUBSCRIBE.name(), UnsubscribeCommand.class)
+                Map.entry(IntegrationCommandType.UNSUBSCRIBE.name(), UnsubscribeCommand.class),
+                Map.entry(IntegrationCommandType.CHANGE_CN.name(), ChangeCnCommand.class),
+                Map.entry(IntegrationCommandType.CHECK_BROKER_USERNAMES.name(), CheckBrokerUsernamesCommand.class),
+                Map.entry(IntegrationCommandType.WATCH.name(), WatchCommand.class),
+                Map.entry(IntegrationCommandType.STATUS_REPORT.name(), StatusReportCommand.class)
             ),
             Map.ofEntries(
                 Map.entry(IntegrationCommandType.DISCOVER.name(), DiscoverReply.class),
                 Map.entry(IntegrationCommandType.START_INGEST.name(), StartIngestReply.class),
                 Map.entry(IntegrationCommandType.INGEST.name(), IngestReply.class),
                 Map.entry(IntegrationCommandType.SUBSCRIBE.name(), SubscribeReply.class),
-                Map.entry(IntegrationCommandType.UNSUBSCRIBE.name(), UnsubscribeReply.class)
+                Map.entry(IntegrationCommandType.UNSUBSCRIBE.name(), UnsubscribeReply.class),
+                Map.entry(IntegrationCommandType.CHANGE_CN.name(), ChangeCnReply.class),
+                Map.entry(IntegrationCommandType.CHECK_BROKER_USERNAMES.name(), CheckBrokerUsernamesReply.class),
+                Map.entry(IntegrationCommandType.WATCH.name(), WatchReply.class),
+                Map.entry(IntegrationCommandType.STATUS_REPORT.name(), StatusReportReply.class)
             )
         );
     }
