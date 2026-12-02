@@ -24,4 +24,5 @@ public enum SubscriptionType {
     API_KEY,
     OAUTH,
     JWT,
+    MTLS,
 }

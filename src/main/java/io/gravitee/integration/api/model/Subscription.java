@@ -30,9 +30,32 @@ public record Subscription(
     String graviteeApplicationId,
     String graviteeApplicationName,
     SubscriptionType type,
-    Map<String, String> metadata
+    Map<String, String> metadata,
+    /** Common name of the application's client certificate, set for mTLS subscriptions only. */
+    String clientCertificateCn
 ) implements Serializable {
+    public Subscription(
+        String graviteeSubscriptionId,
+        String graviteeApplicationId,
+        String graviteeApplicationName,
+        SubscriptionType type,
+        Map<String, String> metadata
+    ) {
+        this(graviteeSubscriptionId, graviteeApplicationId, graviteeApplicationName, type, metadata, null);
+    }
+
     public static final String METADATA_PLAN_ID = "planId";
     public static final String METADATA_CONSUMER_KEY = "consumerKey";
     public static final String METADATA_CONSUMER_SECRET = "consumerSecret";
+
+    /*
+     * Sent by APIM on unsubscribe so the provider addresses the identity it reported at subscribe
+     * (see SubscriptionResult#identity), not one derived from the current client id.
+     */
+    public static final String METADATA_REGISTRATION_ID = "registrationId";
+    public static final String METADATA_ACCESS_REQUEST_ID = "accessRequestId";
+    /** "true" once APIM has seen the recorded identity live on the provider. */
+    public static final String METADATA_IDENTITY_CONFIRMED = "identityConfirmed";
+    /** "true" when the provider last reported the subscription as not found. */
+    public static final String METADATA_PROVIDER_NOT_FOUND = "providerNotFound";
 }
