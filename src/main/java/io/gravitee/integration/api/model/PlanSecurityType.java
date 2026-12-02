@@ -16,6 +16,8 @@
 
 package io.gravitee.integration.api.model;
 
+import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
+
 /**
  * @author Remi Baptiste (remi.baptiste at graviteesource.com)
  * @author GraviteeSource Team
@@ -24,4 +26,9 @@ public enum PlanSecurityType {
     API_KEY,
     OAUTH2,
     JWT,
+    MTLS,
+
+    /** A value this version does not know yet, so a newer peer's message still reads. */
+    @JsonEnumDefaultValue
+    UNKNOWN,
 }

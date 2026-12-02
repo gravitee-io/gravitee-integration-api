@@ -18,6 +18,8 @@ package io.gravitee.integration.api.command.hello;
 
 import io.gravitee.integration.api.command.IntegrationCommand;
 import io.gravitee.integration.api.command.IntegrationCommandType;
+import io.gravitee.integration.api.model.OrganizationRead;
+import java.util.Set;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -27,6 +29,9 @@ import lombok.Setter;
  * @author GraviteeSource Team
  */
 public class HelloCommand extends IntegrationCommand<HelloCommand.Payload> {
+
+    public static final String CAPABILITY_MTLS = "mtls";
+    public static final String CAPABILITY_IDENTITY = "identity";
 
     public HelloCommand() {
         super(IntegrationCommandType.HELLO);
@@ -50,10 +55,19 @@ public class HelloCommand extends IntegrationCommand<HelloCommand.Payload> {
     public static class Payload extends io.gravitee.exchange.api.command.hello.HelloCommandPayload {
 
         private String provider;
+        /** Optional features the agent supports, e.g. {@link #CAPABILITY_MTLS}. Null from agents that predate it. */
+        private Set<String> capabilities;
+        private OrganizationRead organization;
 
         public Payload(final String targetId, final String provider) {
             super(targetId);
             this.provider = provider;
+        }
+
+        public Payload(final String targetId, final String provider, final Set<String> capabilities, final OrganizationRead organization) {
+            this(targetId, provider);
+            this.capabilities = capabilities;
+            this.organization = organization;
         }
     }
 }

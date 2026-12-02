@@ -19,6 +19,7 @@ package io.gravitee.integration.api.command.subscribe;
 import io.gravitee.exchange.api.command.Payload;
 import io.gravitee.integration.api.command.IntegrationCommand;
 import io.gravitee.integration.api.command.IntegrationCommandType;
+import io.gravitee.integration.api.model.BrokerUsernameCheckRequest;
 import io.gravitee.integration.api.model.Subscription;
 import lombok.EqualsAndHashCode;
 
@@ -42,5 +43,19 @@ public class SubscribeCommand extends IntegrationCommand<SubscribeCommand.Payloa
         this(new Payload(apiId, subscription));
     }
 
-    public record Payload(String apiId, Subscription subscription) implements io.gravitee.exchange.api.command.Payload {}
+    /**
+     * @param sentAtEpochMs when APIM sent the command, so the agent can drop it once {@code commandTimeoutMs} has passed
+     * @param brokerCheck set when the agent must check the client username on the brokers before subscribing
+     */
+    public record Payload(
+        String apiId,
+        Subscription subscription,
+        Long sentAtEpochMs,
+        Long commandTimeoutMs,
+        BrokerUsernameCheckRequest brokerCheck
+    ) implements io.gravitee.exchange.api.command.Payload {
+        public Payload(String apiId, Subscription subscription) {
+            this(apiId, subscription, null, null, null);
+        }
+    }
 }
