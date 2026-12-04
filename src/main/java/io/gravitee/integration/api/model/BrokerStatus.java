@@ -1,0 +1,58 @@
+/*
+ * Copyright © 2015 The Gravitee team (http://gravitee.io)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package io.gravitee.integration.api.model;
+
+import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
+import java.io.Serializable;
+import java.util.List;
+import lombok.Builder;
+
+/**
+ * What the agent could read about one messaging service behind a product. Never carries broker credentials.
+ */
+@Builder
+public record BrokerStatus(
+    String productId,
+    String messagingServiceId,
+    String cloudServiceId,
+    ServiceState serviceState,
+    BasicAuth basicAuth,
+    ManagementPort managementPort,
+    List<String> usernamesFound
+) implements Serializable {
+    public enum ServiceState {
+        EXISTS,
+        DOES_NOT_EXIST,
+        READ_FAILED,
+        @JsonEnumDefaultValue
+        UNKNOWN,
+    }
+
+    public enum BasicAuth {
+        ENABLED,
+        DISABLED,
+        READ_FAILED,
+        @JsonEnumDefaultValue
+        UNKNOWN,
+    }
+
+    public enum ManagementPort {
+        REACHABLE,
+        UNREACHABLE,
+        @JsonEnumDefaultValue
+        UNKNOWN,
+    }
+}

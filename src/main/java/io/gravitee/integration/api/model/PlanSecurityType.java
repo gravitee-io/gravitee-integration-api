@@ -24,4 +24,5 @@ public enum PlanSecurityType {
     API_KEY,
     OAUTH2,
     JWT,
+    MTLS,
 }

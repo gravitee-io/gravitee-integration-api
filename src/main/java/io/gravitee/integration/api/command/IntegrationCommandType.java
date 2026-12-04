@@ -26,4 +26,8 @@ public enum IntegrationCommandType {
     INGEST,
     SUBSCRIBE,
     UNSUBSCRIBE,
+    CHANGE_CN,
+    CHECK_BROKER_USERNAMES,
+    WATCH,
+    STATUS_REPORT,
 }
