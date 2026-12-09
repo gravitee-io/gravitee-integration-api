@@ -1,3 +1,10 @@
+# [6.1.0](https://github.com/gravitee-io/gravitee-integration-api/compare/6.0.1...6.1.0) (2026-12-09)
+
+
+### Features
+
+* add mTLS, identity, CN change, broker check and status messages ([beb345f](https://github.com/gravitee-io/gravitee-integration-api/commit/beb345f3d0cea090e46df1dc92d22fdfbf13a54b))
+
 ## [6.0.1](https://github.com/gravitee-io/gravitee-integration-api/compare/6.0.0...6.0.1) (2025-12-17)
 
 
