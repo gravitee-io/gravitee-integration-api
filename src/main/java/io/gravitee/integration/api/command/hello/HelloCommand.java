@@ -32,6 +32,8 @@ public class HelloCommand extends IntegrationCommand<HelloCommand.Payload> {
 
     public static final String CAPABILITY_MTLS = "mtls";
     public static final String CAPABILITY_IDENTITY = "identity";
+    /** The agent reads {@code SubscribeCommand.Payload#subscriptionValues()}: only then may APIM send them. */
+    public static final String CAPABILITY_SUBSCRIPTION_VALUES = "subscription-values";
 
     public HelloCommand() {
         super(IntegrationCommandType.HELLO);

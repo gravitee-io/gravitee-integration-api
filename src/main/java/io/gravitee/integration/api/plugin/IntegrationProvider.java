@@ -25,6 +25,7 @@ import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.core.Single;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Remi Baptiste (remi.baptiste at graviteesource.com)
@@ -36,6 +37,21 @@ public interface IntegrationProvider extends LifecycleComponent<IntegrationProvi
     Single<IngestStarted> startIngest(String ingestJobId, List<String> apiIds);
 
     Single<SubscriptionResult> subscribe(String apiId, Subscription subscription);
+
+    /**
+     * Subscribes with the values the consumer entered in the subscription form.
+     * <p>
+     * A provider that does not override this method only accepts a subscribe without values: with values, it fails rather than creating
+     * the access without them.
+     *
+     * @param subscriptionValues values by field name, see {@code SubscribeCommand.Payload#subscriptionValues()}; null or empty when none
+     */
+    default Single<SubscriptionResult> subscribe(String apiId, Subscription subscription, Map<String, String> subscriptionValues) {
+        if (subscriptionValues == null || subscriptionValues.isEmpty()) {
+            return subscribe(apiId, subscription);
+        }
+        return Single.error(new UnsupportedOperationException("This provider does not support subscription values"));
+    }
 
     Completable unsubscribe(String apiId, Subscription subscription);
 }

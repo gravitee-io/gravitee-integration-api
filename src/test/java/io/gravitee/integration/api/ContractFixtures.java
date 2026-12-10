@@ -82,7 +82,7 @@ final class ContractFixtures {
         .version("1")
         .description("d")
         .type(ApiType.MESSAGE)
-        .plans(List.of(new Plan("p", "Plan", "d", PlanSecurityType.MTLS)))
+        .plans(List.of(new Plan("p", "Plan", "d", PlanSecurityType.MTLS, List.of("c"), "product-1")))
         .build();
 
     static Map<IntegrationCommandType, List<Exchange<?>>> all() {
@@ -101,7 +101,7 @@ final class ContractFixtures {
             Map.entry(
                 IntegrationCommandType.SUBSCRIBE,
                 List.of(
-                    new SubscribeCommand(new SubscribeCommand.Payload("api", SUBSCRIPTION, 1L, 2L, CHECK)),
+                    new SubscribeCommand(new SubscribeCommand.Payload("api", SUBSCRIPTION, 1L, 2L, CHECK, Map.of("airport", "KABQ"))),
                     new SubscribeReply(
                         "c",
                         new SubscriptionResult("s", Map.of("k", "v"), "key", new ProviderIdentity("reg", "ar", "org"), RESULTS)

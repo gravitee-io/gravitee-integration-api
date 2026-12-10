@@ -21,6 +21,7 @@ import io.gravitee.integration.api.command.IntegrationCommand;
 import io.gravitee.integration.api.command.IntegrationCommandType;
 import io.gravitee.integration.api.model.BrokerUsernameCheckRequest;
 import io.gravitee.integration.api.model.Subscription;
+import java.util.Map;
 import lombok.EqualsAndHashCode;
 
 /**
@@ -46,16 +47,31 @@ public class SubscribeCommand extends IntegrationCommand<SubscribeCommand.Payloa
     /**
      * @param sentAtEpochMs when APIM sent the command, so the agent can drop it once {@code commandTimeoutMs} has passed
      * @param brokerCheck set when the agent must check the client username on the brokers before subscribing
+     * @param subscriptionValues values the consumer entered in the subscription form, by field name (e.g. {@code airport -> "KABQ,KJFK"}).
+     *     Kept apart from {@link Subscription#metadata()} to avoid key collisions with it. Null or empty when there are none.
+     *     Send them only to an agent that declared
+     *     {@link io.gravitee.integration.api.command.hello.HelloCommand#CAPABILITY_SUBSCRIPTION_VALUES} in its HELLO.
      */
     public record Payload(
         String apiId,
         Subscription subscription,
         Long sentAtEpochMs,
         Long commandTimeoutMs,
-        BrokerUsernameCheckRequest brokerCheck
+        BrokerUsernameCheckRequest brokerCheck,
+        Map<String, String> subscriptionValues
     ) implements io.gravitee.exchange.api.command.Payload {
         public Payload(String apiId, Subscription subscription) {
             this(apiId, subscription, null, null, null);
+        }
+
+        public Payload(
+            String apiId,
+            Subscription subscription,
+            Long sentAtEpochMs,
+            Long commandTimeoutMs,
+            BrokerUsernameCheckRequest brokerCheck
+        ) {
+            this(apiId, subscription, sentAtEpochMs, commandTimeoutMs, brokerCheck, null);
         }
     }
 }

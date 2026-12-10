@@ -38,7 +38,7 @@ class HelloAndSubscribeContractTest {
             new HelloCommand.Payload(
                 "target",
                 "solace",
-                Set.of(HelloCommand.CAPABILITY_MTLS, HelloCommand.CAPABILITY_IDENTITY),
+                Set.of(HelloCommand.CAPABILITY_MTLS, HelloCommand.CAPABILITY_IDENTITY, HelloCommand.CAPABILITY_SUBSCRIPTION_VALUES),
                 new OrganizationRead("org-1", null)
             )
         );
@@ -48,7 +48,7 @@ class HelloAndSubscribeContractTest {
         assertThat(SerDeTestSupport.toJson(command)).contains("\"organization\":{\"id\":\"org-1\"}");
         assertThat(read.getPayload().getTargetId()).isEqualTo("target");
         assertThat(read.getPayload().getProvider()).isEqualTo("solace");
-        assertThat(read.getPayload().getCapabilities()).containsExactlyInAnyOrder("mtls", "identity");
+        assertThat(read.getPayload().getCapabilities()).containsExactlyInAnyOrder("mtls", "identity", "subscription-values");
         assertThat(read.getPayload().getOrganization()).isEqualTo(new OrganizationRead("org-1", null));
     }
 
