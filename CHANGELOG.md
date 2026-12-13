@@ -1,3 +1,10 @@
+# [6.2.0](https://github.com/gravitee-io/gravitee-integration-api/compare/6.1.0...6.2.0) (2026-12-13)
+
+
+### Features
+
+* carry subscription values on subscribe and a stable id on plans ([99e3c75](https://github.com/gravitee-io/gravitee-integration-api/commit/99e3c756a116cfebbe743ea7ffb891d5c76b7731))
+
 # [6.1.0](https://github.com/gravitee-io/gravitee-integration-api/compare/6.0.1...6.1.0) (2026-12-09)
 
 
