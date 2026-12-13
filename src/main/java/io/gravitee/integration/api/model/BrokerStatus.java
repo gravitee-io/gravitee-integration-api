@@ -27,6 +27,8 @@ import lombok.Builder;
  *     on the broker's Message VPN that equal the CN of one of the product's accepted or paused mTLS subscriptions.
  *     No other username of the broker is read or reported. Null when the broker was not newly attached or could not be
  *     read; empty when none of those CNs exists there.
+ * @param msgVpnName the Message VPN of the service, as the read returned it. Null when the service was not read, or
+ *     from an agent that predates this field.
  */
 @Builder
 public record BrokerStatus(
@@ -36,8 +38,21 @@ public record BrokerStatus(
     ServiceState serviceState,
     BasicAuth basicAuth,
     ManagementPort managementPort,
-    List<String> usernamesFound
+    List<String> usernamesFound,
+    String msgVpnName
 ) implements Serializable {
+    public BrokerStatus(
+        String productId,
+        String messagingServiceId,
+        String cloudServiceId,
+        ServiceState serviceState,
+        BasicAuth basicAuth,
+        ManagementPort managementPort,
+        List<String> usernamesFound
+    ) {
+        this(productId, messagingServiceId, cloudServiceId, serviceState, basicAuth, managementPort, usernamesFound, null);
+    }
+
     public enum ServiceState {
         EXISTS,
         DOES_NOT_EXIST,
