@@ -1,3 +1,10 @@
+# [6.3.0](https://github.com/gravitee-io/gravitee-integration-api/compare/6.2.0...6.3.0) (2026-12-16)
+
+
+### Features
+
+* carry the Message VPN name on broker status ([064b14d](https://github.com/gravitee-io/gravitee-integration-api/commit/064b14d5e2d33904bde21d84ccf88e5813c5a00f))
+
 # [6.2.0](https://github.com/gravitee-io/gravitee-integration-api/compare/6.1.0...6.2.0) (2026-12-13)
 
 
