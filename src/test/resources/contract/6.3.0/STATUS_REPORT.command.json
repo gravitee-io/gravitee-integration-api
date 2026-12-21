@@ -1,0 +1,52 @@
+{
+    "id": "cmd-status",
+    "type": "STATUS_REPORT",
+    "payload": {
+        "organization": {
+            "id": "org-1",
+            "failure": "read failed"
+        },
+        "items": [
+            {
+                "subscriptionId": "sub-1",
+                "registrationId": "reg-1",
+                "accessRequestId": "ar-1",
+                "providerState": "LIVE",
+                "message": "live"
+            }
+        ],
+        "brokers": [
+            {
+                "productId": "product-1",
+                "messagingServiceId": "svc-1",
+                "cloudServiceId": "cloud-1",
+                "serviceState": "EXISTS",
+                "basicAuth": "ENABLED",
+                "managementPort": "REACHABLE",
+                "usernamesFound": ["user-1"],
+                "msgVpnName": "vpn-1"
+            }
+        ],
+        "productPlanSettings": [
+            {
+                "productId": "product-1",
+                "planTypes": ["MTLS"],
+                "source": "BUILT_IN"
+            }
+        ],
+        "droppedSubscriptionIds": ["sub-2"],
+        "deletionOutcomes": [
+            {
+                "deletion": {
+                    "kind": "ACCESS_REQUEST",
+                    "registrationId": "reg-1",
+                    "accessRequestId": "ar-1",
+                    "organizationId": "org-1",
+                    "subscriptionId": "sub-1"
+                },
+                "result": "FAILED",
+                "skipReason": "still in use"
+            }
+        ]
+    }
+}

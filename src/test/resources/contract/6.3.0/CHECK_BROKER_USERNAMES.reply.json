@@ -1,0 +1,17 @@
+{
+    "commandId": "cmd-check",
+    "type": "CHECK_BROKER_USERNAMES",
+    "commandStatus": "SUCCEEDED",
+    "payload": {
+        "results": [
+            {
+                "vpn": {
+                    "messagingServiceId": "svc-1",
+                    "msgVpnName": "vpn-1"
+                },
+                "outcome": "CANNOT_RUN",
+                "reason": "CREDENTIALS_REFUSED"
+            }
+        ]
+    }
+}

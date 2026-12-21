@@ -1,0 +1,6 @@
+{
+    "commandId": "cmd-watch",
+    "type": "WATCH",
+    "commandStatus": "SUCCEEDED",
+    "payload": {}
+}

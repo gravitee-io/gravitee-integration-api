@@ -1,0 +1,6 @@
+{
+    "commandId": "cmd-ingest",
+    "type": "INGEST",
+    "commandStatus": "SUCCEEDED",
+    "payload": {}
+}

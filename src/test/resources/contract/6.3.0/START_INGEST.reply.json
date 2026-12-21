@@ -1,0 +1,9 @@
+{
+    "commandId": "cmd-start-ingest",
+    "type": "START_INGEST",
+    "commandStatus": "SUCCEEDED",
+    "payload": {
+        "ingestJobId": "job-1",
+        "total": 3
+    }
+}

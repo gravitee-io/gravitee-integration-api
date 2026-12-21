@@ -1,0 +1,13 @@
+{
+    "id": "cmd-hello",
+    "type": "HELLO",
+    "payload": {
+        "targetId": "target-1",
+        "provider": "solace",
+        "capabilities": ["mtls"],
+        "organization": {
+            "id": "org-1",
+            "failure": "read failed"
+        }
+    }
+}

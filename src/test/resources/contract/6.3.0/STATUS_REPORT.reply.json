@@ -1,0 +1,16 @@
+{
+    "commandId": "cmd-status",
+    "type": "STATUS_REPORT",
+    "commandStatus": "SUCCEEDED",
+    "payload": {
+        "deletions": [
+            {
+                "kind": "ACCESS_REQUEST",
+                "registrationId": "reg-1",
+                "accessRequestId": "ar-1",
+                "organizationId": "org-1",
+                "subscriptionId": "sub-1"
+            }
+        ]
+    }
+}

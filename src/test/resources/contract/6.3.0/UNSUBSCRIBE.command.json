@@ -1,0 +1,17 @@
+{
+    "id": "cmd-unsubscribe",
+    "type": "UNSUBSCRIBE",
+    "payload": {
+        "apiId": "api-1",
+        "subscription": {
+            "graviteeSubscriptionId": "sub-1",
+            "graviteeApplicationId": "app-1",
+            "graviteeApplicationName": "App One",
+            "type": "MTLS",
+            "metadata": {
+                "planId": "plan-1"
+            },
+            "clientCertificateCn": "app-cn"
+        }
+    }
+}

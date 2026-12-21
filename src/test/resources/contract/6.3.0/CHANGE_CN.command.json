@@ -1,0 +1,22 @@
+{
+    "id": "cmd-change-cn",
+    "type": "CHANGE_CN",
+    "payload": {
+        "applicationId": "app-1",
+        "registrationId": "reg-1",
+        "newCn": "new-cn",
+        "oldCn": "old-cn",
+        "liveAccessRequestIds": ["ar-1"],
+        "brokerCheck": {
+            "vpns": [
+                {
+                    "messagingServiceId": "svc-1",
+                    "msgVpnName": "vpn-1"
+                }
+            ],
+            "productIdsWithAccessRequest": ["product-1"]
+        },
+        "sentAtEpochMs": 1700000000000,
+        "commandTimeoutMs": 30000
+    }
+}

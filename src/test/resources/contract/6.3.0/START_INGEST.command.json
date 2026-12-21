@@ -1,0 +1,8 @@
+{
+    "id": "cmd-start-ingest",
+    "type": "START_INGEST",
+    "payload": {
+        "ingestJobId": "job-1",
+        "apiIds": ["api-1"]
+    }
+}
