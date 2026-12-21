@@ -1,0 +1,5 @@
+{
+    "id": "cmd-discover",
+    "type": "DISCOVER",
+    "payload": {}
+}

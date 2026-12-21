@@ -16,11 +16,14 @@
 package io.gravitee.integration.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.introspect.AnnotatedClassResolver;
 import io.gravitee.exchange.api.command.Command;
 import io.gravitee.exchange.api.command.Exchange;
 import io.gravitee.exchange.api.command.Reply;
 import io.gravitee.exchange.api.websocket.protocol.ProtocolVersion;
 import io.gravitee.integration.api.websocket.command.IntegrationExchangeSerDe;
+import java.util.Map;
+import java.util.TreeMap;
 
 public final class SerDeTestSupport {
 
@@ -52,5 +55,17 @@ public final class SerDeTestSupport {
 
     public static <R extends Reply<?>> R roundTripReply(R reply) {
         return readReply(reply.getType(), toJson(reply));
+    }
+
+    /** The integration subtypes of {@code base} the serializer registered, by wire type name, so a new one cannot be missed. */
+    public static Map<String, Class<?>> registeredTypes(Class<?> base) {
+        var config = MAPPER.getDeserializationConfig();
+        Map<String, Class<?>> types = new TreeMap<>();
+        MAPPER.getSubtypeResolver()
+            .collectAndResolveSubtypesByClass(config, AnnotatedClassResolver.resolveWithoutSuperTypes(config, base))
+            .stream()
+            .filter(type -> type.getType().getName().startsWith("io.gravitee.integration."))
+            .forEach(type -> types.put(type.getName(), type.getType()));
+        return types;
     }
 }

@@ -1,0 +1,15 @@
+{
+    "id": "cmd-watch",
+    "type": "WATCH",
+    "payload": {
+        "entries": [
+            {
+                "subscriptionId": "sub-1",
+                "registrationId": "reg-1",
+                "accessRequestId": "ar-1",
+                "identityConfirmed": true,
+                "closedInGraviteeOnly": true
+            }
+        ]
+    }
+}

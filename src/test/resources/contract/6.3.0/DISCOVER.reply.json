@@ -1,0 +1,45 @@
+{
+    "commandId": "cmd-discover",
+    "type": "DISCOVER",
+    "commandStatus": "SUCCEEDED",
+    "payload": {
+        "apis": [
+            {
+                "uniqueId": "unique-1",
+                "id": "api-1",
+                "name": "Api One",
+                "version": "1.0",
+                "description": "An API",
+                "connectionDetails": {
+                    "url": "tcps://broker:55443"
+                },
+                "type": "MESSAGE",
+                "pages": [
+                    {
+                        "pageType": "ASYNCAPI",
+                        "content": "asyncapi: 2.6.0",
+                        "filename": "asyncapi.yaml"
+                    }
+                ],
+                "plans": [
+                    {
+                        "id": "plan-1",
+                        "name": "Plan One",
+                        "description": "A plan",
+                        "planSecurityType": "MTLS",
+                        "characteristics": ["characteristic-1"],
+                        "stableId": "stable-1"
+                    }
+                ],
+                "metadata": [
+                    {
+                        "name": "owner",
+                        "value": "team-a",
+                        "format": "STRING"
+                    }
+                ]
+            }
+        ],
+        "isPartialDiscovery": true
+    }
+}

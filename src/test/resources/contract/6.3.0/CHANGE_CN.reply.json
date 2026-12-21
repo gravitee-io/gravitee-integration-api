@@ -1,0 +1,19 @@
+{
+    "commandId": "cmd-change-cn",
+    "type": "CHANGE_CN",
+    "commandStatus": "SUCCEEDED",
+    "payload": {
+        "outcome": "APPLIED",
+        "message": "applied",
+        "brokerCheck": [
+            {
+                "vpn": {
+                    "messagingServiceId": "svc-1",
+                    "msgVpnName": "vpn-1"
+                },
+                "outcome": "CANNOT_RUN",
+                "reason": "CREDENTIALS_REFUSED"
+            }
+        ]
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "id": "cmd-check",
+    "type": "CHECK_BROKER_USERNAMES",
+    "payload": {
+        "applicationId": "app-1",
+        "cn": "app-cn",
+        "brokerCheck": {
+            "vpns": [
+                {
+                    "messagingServiceId": "svc-1",
+                    "msgVpnName": "vpn-1"
+                }
+            ],
+            "productIdsWithAccessRequest": ["product-1"]
+        }
+    }
+}

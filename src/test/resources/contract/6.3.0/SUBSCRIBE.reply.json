@@ -1,0 +1,29 @@
+{
+    "commandId": "cmd-subscribe",
+    "type": "SUBSCRIBE",
+    "commandStatus": "SUCCEEDED",
+    "payload": {
+        "subscription": {
+            "graviteeSubscriptionId": "sub-1",
+            "metadata": {
+                "consumerKey": "ck-1"
+            },
+            "apiKey": "api-key-1",
+            "identity": {
+                "registrationId": "reg-1",
+                "accessRequestId": "ar-1",
+                "organizationId": "org-1"
+            },
+            "brokerCheck": [
+                {
+                    "vpn": {
+                        "messagingServiceId": "svc-1",
+                        "msgVpnName": "vpn-1"
+                    },
+                    "outcome": "CANNOT_RUN",
+                    "reason": "CREDENTIALS_REFUSED"
+                }
+            ]
+        }
+    }
+}

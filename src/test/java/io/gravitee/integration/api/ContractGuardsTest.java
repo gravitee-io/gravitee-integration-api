@@ -20,9 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.introspect.AnnotatedClassResolver;
 import com.fasterxml.jackson.databind.introspect.BeanPropertyDefinition;
-import com.fasterxml.jackson.databind.jsontype.NamedType;
 import io.gravitee.exchange.api.command.Command;
 import io.gravitee.exchange.api.command.Reply;
 import io.gravitee.exchange.api.command.unknown.UnknownCommand;
@@ -155,18 +153,8 @@ class ContractGuardsTest {
 
     /** Every command and reply class {@link IntegrationExchangeSerDe} registers on the mapper, so a new one cannot be missed. */
     private static Set<Class<?>> registeredExchangeTypes() {
-        var mapper = SerDeTestSupport.mapper();
-        var config = mapper.getDeserializationConfig();
-        Set<Class<?>> types = new HashSet<>();
-        for (Class<?> base : List.of(Command.class, Reply.class)) {
-            mapper
-                .getSubtypeResolver()
-                .collectAndResolveSubtypesByClass(config, AnnotatedClassResolver.resolveWithoutSuperTypes(config, base))
-                .stream()
-                .map(NamedType::getType)
-                .filter(type -> type.getName().startsWith("io.gravitee.integration."))
-                .forEach(types::add);
-        }
+        Set<Class<?>> types = new HashSet<>(SerDeTestSupport.registeredTypes(Command.class).values());
+        types.addAll(SerDeTestSupport.registeredTypes(Reply.class).values());
         return types;
     }
 

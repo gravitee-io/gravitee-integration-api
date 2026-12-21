@@ -1,0 +1,6 @@
+{
+    "commandId": "cmd-unsubscribe",
+    "type": "UNSUBSCRIBE",
+    "commandStatus": "SUCCEEDED",
+    "payload": {}
+}
