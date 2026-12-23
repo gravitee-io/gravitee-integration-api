@@ -52,6 +52,9 @@ class WireFixturesContractTest {
     private static final String COMMAND = ".command.json";
     private static final String REPLY = ".reply.json";
 
+    /** Added after {@link #RELEASED_VERSION}, which never sent them; {@link BrokerStatusBasicAuthSourceContractTest} covers them. */
+    private static final Set<String> ADDED_SINCE = Set.of("payload.brokers[].basicAuthSource", "payload.brokers[].basicAuthReadAt");
+
     static Stream<String> fixtures() {
         return expectedFixtures().stream();
     }
@@ -95,7 +98,7 @@ class WireFixturesContractTest {
         List<String> missing = new ArrayList<>();
         collectMissing(payloadType, payload, "payload", missing, new HashSet<>());
 
-        assertThat(missing).isEmpty();
+        assertThat(missing).isSubsetOf(ADDED_SINCE);
     }
 
     private static Set<String> expectedFixtures() {

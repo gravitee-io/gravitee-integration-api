@@ -29,6 +29,10 @@ import lombok.Builder;
  *     read; empty when none of those CNs exists there.
  * @param msgVpnName the Message VPN of the service, as the read returned it. Null when the service was not read, or
  *     from an agent that predates this field.
+ * @param basicAuthSource where the {@code basicAuth} value was read. Null when there is no value, or from an agent that
+ *     predates this field.
+ * @param basicAuthReadAt when the {@code basicAuth} value was read, in epoch milliseconds on the agent's clock. Null when
+ *     there is no value, or from an agent that predates this field.
  */
 @Builder
 public record BrokerStatus(
@@ -39,7 +43,9 @@ public record BrokerStatus(
     BasicAuth basicAuth,
     ManagementPort managementPort,
     List<String> usernamesFound,
-    String msgVpnName
+    String msgVpnName,
+    BasicAuthSource basicAuthSource,
+    Long basicAuthReadAt
 ) implements Serializable {
     public BrokerStatus(
         String productId,
@@ -51,6 +57,30 @@ public record BrokerStatus(
         List<String> usernamesFound
     ) {
         this(productId, messagingServiceId, cloudServiceId, serviceState, basicAuth, managementPort, usernamesFound, null);
+    }
+
+    public BrokerStatus(
+        String productId,
+        String messagingServiceId,
+        String cloudServiceId,
+        ServiceState serviceState,
+        BasicAuth basicAuth,
+        ManagementPort managementPort,
+        List<String> usernamesFound,
+        String msgVpnName
+    ) {
+        this(
+            productId,
+            messagingServiceId,
+            cloudServiceId,
+            serviceState,
+            basicAuth,
+            managementPort,
+            usernamesFound,
+            msgVpnName,
+            null,
+            null
+        );
     }
 
     public enum ServiceState {
@@ -65,6 +95,15 @@ public record BrokerStatus(
         ENABLED,
         DISABLED,
         READ_FAILED,
+        @JsonEnumDefaultValue
+        UNKNOWN,
+    }
+
+    public enum BasicAuthSource {
+        /** The broker itself, through its management endpoint. */
+        BROKER,
+        /** Solace Mission Control, which can be several hours behind the broker. */
+        MISSION_CONTROL,
         @JsonEnumDefaultValue
         UNKNOWN,
     }
