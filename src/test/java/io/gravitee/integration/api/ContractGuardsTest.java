@@ -110,6 +110,7 @@ class ContractGuardsTest {
             ChangeCnReply.Outcome.class,
             BrokerStatus.ServiceState.class,
             BrokerStatus.BasicAuth.class,
+            BrokerStatus.BasicAuthSource.class,
             BrokerStatus.ManagementPort.class,
             ProductPlanSetting.Source.class,
             Deletion.Kind.class,
